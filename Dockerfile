@@ -1,6 +1,6 @@
 # Flexwall: the monorepo builds one image, the web app with its SDK and plugins.
 
-FROM oven/bun:1.4-alpine AS builder
+FROM oven/bun:1.5-alpine AS builder
 # Next builds under Node (bun --bun next build is unreliable on x86_64); Bun stays the runtime.
 RUN apk add --no-cache nodejs libc6-compat
 WORKDIR /repo
@@ -14,7 +14,7 @@ ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 WORKDIR /repo/apps/web
 RUN bun run build
 
-FROM oven/bun:1.4-alpine AS runner
+FROM oven/bun:1.5-alpine AS runner
 RUN apk add --no-cache libc6-compat
 WORKDIR /srv
 ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
